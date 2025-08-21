@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thought-Forms Oracle - Pick an Image that calls to you: </title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; background:#fff; color:#000; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 24px; }
+
+    .header { display:flex; align-items:center; justify-content:space-between; margin-bottom: 16px; }
+    .brand { font-weight: 600; letter-spacing: .02em; }
+    .caption { color:#666; font-size:14px; }
+
+    /* Masonry columns keep original aspect ratios and stagger tightly */
+    .masonry { column-count: 4; column-gap: 12px; }
+    @media (max-width: 1100px) { .masonry { column-count: 3; } }
+    @media (max-width: 760px)  { .masonry { column-count: 2; } }
+    @media (max-width: 520px)  { .masonry { column-count: 1; } }
+
+    .tile { break-inside: avoid; margin: 0 0 12px; cursor: pointer; }
+    .tile img { width:100%; height:auto; display:block; border-radius: 10px; transition: transform .15s ease, box-shadow .15s ease; }
+    .tile img:hover { transform: scale(1.02); box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+
+    /* Detail (reveal) */
+    .detail { min-height:100vh; background:#fff; color:#000; }
+    .inner { max-width:720px; margin:0 auto; padding:32px 24px; }
+    .row { display:flex; gap:16px; align-items:flex-start; }
+    .thumb { width:120px; height:auto; border:1px solid #ddd; border-radius:10px; }
+    .title { margin:0 0 6px; font-size:28px; }
+    .meta { color:#444; margin-bottom:16px; }
+    .figlabel { font-size:13px; color:#666; }
+    .section { margin:16px 0; line-height:1.6; }
+    .back { margin-top:24px; display:inline-block; padding:10px 14px; border:1px solid #000; border-radius:8px; text-decoration:none; color:#000; }
+
+    /* Lightbox modal */
+    #lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 999; }
+    #lightbox .panel { position: relative; max-width: 95vw; max-height: 95vh; }
+    #lightbox img { max-width: 95vw; max-height: 80vh; display:block; border-radius: 10px; }
+    #lightbox .actions { display:flex; gap:8px; justify-content:center; margin-top:10px; }
+    .btn { background:#fff; border:1px solid #000; padding:8px 12px; border-radius:8px; cursor:pointer; font-size:14px; }
+    .btn:hover { background:#000; color:#fff; }
+
+    .footer-note { color:#999; font-size:12px; margin-top:10px; }
+  </style>
+</head>
+<body>
+  <div id="app" class="container"></div>
+
+  <div id="lightbox" aria-hidden="true">
+    <div class="panel">
+      <img id="lightbox-img" alt="Selected image">
+      <div class="actions">
+        <button class="btn" id="read-btn">read this card</button>
+        <button class="btn" id="close-btn">close</button>
+      </div>
+    </div>
+  </div>
+
+  <script id="cards-data" type="application/json">[{"id": "01", "title": "Vague Pure Affection", "figure": "Fig. 8", "represents": "gentle unselfish fondness", "expression": "sing softly let a sigh drift into a hum add one quiet layer", "lyric_sparks": ["petal", "warm", "near"], "image": "01.jpg"}, {"id": "02", "title": "Vague Selfish Affection", "figure": "Fig. 9", "represents": "affection mixed with what do I get", "expression": "begin sweetly then cut the note short slip in a tiny mm of want", "lyric_sparks": ["want", "keep", "mine"], "image": "02.jpg"}, {"id": "03", "title": "Definite Affection", "figure": "Fig. 10", "represents": "love in motion aimed action", "expression": "shape a short melodic arrow send it toward a name", "lyric_sparks": ["arrow", "kiss", "go"], "image": "03.jpg"}, {"id": "04", "title": "Radiating Affection", "figure": "Fig. 11", "represents": "outpouring love to everyone", "expression": "hold a center note let short rays fan outward like echoes", "lyric_sparks": ["halo", "rays", "open"], "image": "04.jpg"}, {"id": "05", "title": "Peace and Protection", "figure": "Fig. 12", "represents": "blessing and guarding", "expression": "hold a calm tone repeat it evenly like rocking a cradle", "lyric_sparks": ["shelter", "hush", "wing"], "image": "05.jpg"}, {"id": "06", "title": "Grasping Animal Affection", "figure": "Fig. 13", "represents": "possessive craving", "expression": "hook a note pull it closer let a growl edge through", "lyric_sparks": ["claw", "want", "mine"], "image": "06.jpg"}, {"id": "07", "title": "Vague Religious Feeling", "figure": "Fig. 14", "represents": "soft indistinct piety", "expression": "hum a blue amen without words let it fade into the air", "lyric_sparks": ["hush", "pew", "incense"], "image": "07.jpg"}, {"id": "08", "title": "Upward Rush of Devotion", "figure": "Fig. 15", "represents": "strong focused worship", "expression": "rise in one breath release the note at the top", "lyric_sparks": ["spire", "lift", "sky"], "image": "08.jpg"}, {"id": "09", "title": "Self Renunciation", "figure": "Fig. 16", "represents": "surrender and offering", "expression": "begin clear then thin your voice until it almost disappears", "lyric_sparks": ["empty", "open", "give"], "image": "09.jpg"}, {"id": "10", "title": "Response to Devotion", "figure": "Fig. 17", "represents": "answering light to prayer", "expression": "call on one note answer it with a brighter echo", "lyric_sparks": ["answer", "light", "return"], "image": "10.jpg"}, {"id": "11", "title": "Vague Intellectual Pleasure", "figure": "Fig. 18", "represents": "casual delight in ideas", "expression": "speak sing a curious phrase smile on the vowel as it lingers", "lyric_sparks": ["yellow", "page", "spark"], "image": "11.jpg"}, {"id": "12", "title": "Vague Sympathy", "figure": "Fig. 18A", "represents": "general compassion not yet action", "expression": "let a soft oh hover unresolved in the air", "lyric_sparks": ["ache", "reach", "gentle"], "image": "12.jpg"}, {"id": "13", "title": "The Intention to Know", "figure": "Fig. 19", "represents": "decision to understand", "expression": "repeat a questioning motif tighten it each time", "lyric_sparks": ["seek", "turn", "key"], "image": "13.jpg"}, {"id": "14", "title": "High Ambition", "figure": "Fig. 20", "represents": "noble drive to serve", "expression": "step in a steady march phrase end with a clear lift", "lyric_sparks": ["climb", "purpose", "bright"], "image": "14.jpg"}, {"id": "15", "title": "Selfish Ambition", "figure": "Fig. 21", "represents": "acquisitive drive", "expression": "clip your rhythm make it grasping stop it abruptly", "lyric_sparks": ["more", "grab", "crown"], "image": "15.jpg"}, {"id": "16", "title": "Murderous Rage", "figure": "Fig. 22", "represents": "violent destructive anger", "expression": "shout one sharp syllable then leave sudden silence", "lyric_sparks": ["slash", "burn", "strike"], "image": "16.jpg"}, {"id": "17", "title": "Sustained Anger", "figure": "Fig. 23", "represents": "long focused wrath", "expression": "hold a hard tone keep it rigid without bending", "lyric_sparks": ["steel", "stare", "fix"], "image": "17.jpg"}, {"id": "18", "title": "Explosive Anger", "figure": "Fig. 24", "represents": "sudden irritation", "expression": "burst loud and drop to zero leave a void behind", "lyric_sparks": ["spark", "blast", "empty"], "image": "18.jpg"}, {"id": "19", "title": "Watchful Jealousy", "figure": "Fig. 25", "represents": "stalking suspicion", "expression": "hiss a narrow note dart quick glances in pitch", "lyric_sparks": ["snake", "watch", "edge"], "image": "19.jpg"}, {"id": "20", "title": "Angry Jealousy", "figure": "Fig. 26", "represents": "jealousy with anger woven through", "expression": "hold a low drone pierce it with sudden red strikes", "lyric_sparks": ["mine", "thorn", "glare"], "image": "20.jpg"}, {"id": "21", "title": "Sudden Fright", "figure": "Fig. 27", "represents": "startle and fear", "expression": "gasp into a note let it shake then snap firm at the end", "lyric_sparks": ["jolt", "cold", "breath"], "image": "21.jpg"}, {"id": "22", "title": "Selfish Greed", "figure": "Fig. 28", "represents": "clutching desire", "expression": "use a rhythm of two short grabs then one long hold", "lyric_sparks": ["clutch", "gold", "reach"], "image": "22.jpg"}, {"id": "23", "title": "Greed for Drink", "figure": "Fig. 29", "represents": "craving intoxication", "expression": "sway on a low note slur the word more into it", "lyric_sparks": ["bar", "thirst", "numb"], "image": "23.jpg"}, {"id": "24", "title": "At a Shipwreck", "figure": "Fig. 30", "represents": "panic beside courage", "expression": "scatter your notes jagged then anchor on one steady tone", "lyric_sparks": ["surge", "flare", "hold"], "image": "24.jpg"}, {"id": "25", "title": "On the First Night", "figure": "Fig. 31", "represents": "pride mixed with nerves", "expression": "sing a bold phrase let a tremble shake beneath it", "lyric_sparks": ["stage", "light", "shake"], "image": "25.jpg"}, {"id": "26", "title": "The Gamblers", "figure": "Fig. 32", "represents": "desperate hope and despair", "expression": "flip between a bright chord and a heavy thud", "lyric_sparks": ["chance", "coin", "fall"], "image": "26.jpg"}, {"id": "27", "title": "At a Street Accident", "figure": "Fig. 33", "represents": "pity shifting into help", "expression": "begin with a soft poor then run forward into action", "lyric_sparks": ["stop", "help", "hand"], "image": "27.jpg"}, {"id": "28", "title": "At a Funeral", "figure": "Fig. 34", "represents": "despair against trust", "expression": "lament in a minor tone then open into a calm bright vowel", "lyric_sparks": ["veil", "grave", "light"], "image": "28.jpg"}, {"id": "29", "title": "On Meeting a Friend", "figure": "Fig. 35", "represents": "affectionate rush", "expression": "sing a crescent phrase reaching outward arms opening wide", "lyric_sparks": ["return", "arms", "smile"], "image": "29.jpg"}, {"id": "30", "title": "The Appreciation of a Picture", "figure": "Fig. 36", "represents": "aesthetic joy", "expression": "name a detail rise with an ah that hovers above it", "lyric_sparks": ["frame", "color", "awe"], "image": "30.jpg"}, {"id": "31", "title": "Sympathy and Love for All", "figure": "Fig. 37", "represents": "universal kindness", "expression": "hum a steady bed thread a gentle melody through it", "lyric_sparks": ["weave", "many", "heart"], "image": "31.jpg"}, {"id": "32", "title": "An Aspiration to Enfold All", "figure": "Fig. 38", "represents": "gathering everyone upward", "expression": "scoop the phrase up as if lifting a crowd in your arms", "lyric_sparks": ["gather", "lift", "all"], "image": "32.jpg"}, {"id": "33", "title": "In the Six Directions", "figure": "Fig. 39", "represents": "radiating love everywhere", "expression": "send the same small motif outward to six points around you", "lyric_sparks": ["north", "zenith", "below"], "image": "33.jpg"}, {"id": "34", "title": "An Intellectual Conception of Cosmic Order", "figure": "Fig. 40", "represents": "mapping spirit and matter", "expression": "speak sing a precise line then soften it into an echo", "lyric_sparks": ["pattern", "law", "ring"], "image": "34.jpg"}, {"id": "35", "title": "The Logos as Manifested in Man", "figure": "Fig. 41", "represents": "the divine star within", "expression": "trace five notes like a star land on a shining center", "lyric_sparks": ["star", "within", "shine"], "image": "35.jpg"}, {"id": "36", "title": "The Logos Pervading All", "figure": "Fig. 42", "represents": "golden core with blue web around it", "expression": "hold a warm center tone trace airy filaments across it", "lyric_sparks": ["core", "web", "everywhere"], "image": "36.jpg"}, {"id": "37", "title": "Intellectual Aspiration", "figure": "Fig. 43", "represents": "the mind reaching upward", "expression": "stretch one long clean line rising without waver", "lyric_sparks": ["aim", "clear", "far"], "image": "37.jpg"}, {"id": "38", "title": "Helpful Thoughts", "figure": "Fig. 48", "represents": "sending a kind idea", "expression": "sing their name on a bell tone repeat it three times", "lyric_sparks": ["message", "carry", "bright"], "image": "38.jpg"}, {"id": "39", "title": "Helpful Thoughts", "figure": "Fig. 49", "represents": "intent shaped as gentle knocking", "expression": "tap out a dotted rhythm as if asking to be let in", "lyric_sparks": ["knock", "open", "come"], "image": "39.jpg"}, {"id": "40", "title": "Helpful Thoughts", "figure": "Fig. 50", "represents": "thought breaking into smaller globes", "expression": "sing one clear tone let it scatter into tiny echoes", "lyric_sparks": ["beads", "scatter", "ring"], "image": "40.jpg"}, {"id": "41", "title": "Helpful Thoughts", "figure": "Fig. 51", "represents": "thought as a ladder in motion", "expression": "climb with a small stepwise figure toward the listener", "lyric_sparks": ["steps", "near", "reach"], "image": "41.jpg"}, {"id": "42", "title": "Helpful Thoughts", "figure": "Fig. 52", "represents": "thought blossoming outward", "expression": "swell a note like a flower unfolding then release", "lyric_sparks": ["bloom", "carry", "gentle"], "image": "42.jpg"}, {"id": "43", "title": "Helpful Thoughts", "figure": "Fig. 53\u201354", "represents": "perfected globe sent forth", "expression": "shape one pure globe tone hold it then let it drift away", "lyric_sparks": ["sphere", "whole", "send"], "image": "43.jpg"}]</script>
+
+  <script>
+    const DATA = JSON.parse(document.getElementById('cards-data').textContent);
+
+    function el(tag, attrs={}, children=[]) {
+      const node = document.createElement(tag);
+      Object.entries(attrs).forEach(([k,v]) => {
+        if (k === 'class') node.className = v;
+        else if (k === 'href' || k === 'src' || k === 'alt') node.setAttribute(k, v);
+        else node[k] = v;
+      });
+      children.forEach(c => node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c));
+      return node;
+    }
+
+    function renderGrid(root) {
+      root.innerHTML = '';
+      const header = el('div', {class:'header'}, [
+        el('div', {class:'brand'}, ['Thought-Forms Oracle - Pick an Image that calls to you:']),
+        el('div', {class:'caption'}, ['Click an image to enlarge or read the card'])
+      ]);
+      const grid = el('section', {class:'masonry'});
+      DATA.forEach(a => {
+        const tile = el('div', {class:'tile'});
+        const img = el('img', {src: 'images/' + a.image, alt: a.title, 'data-id': a.id});
+        img.addEventListener('click', () => openLightbox(a.id));
+        tile.appendChild(img);
+        grid.appendChild(tile);
+      });
+      root.appendChild(header);
+      root.appendChild(grid);
+      root.appendChild(el('p', {class:'footer-note'}, ['Happy Songwriting!']));
+    }
+
+    function renderDetail(root, id) {
+      const a = DATA.find(x => x.id === id);
+      if (!a) return renderGrid(root);
+      root.innerHTML = '';
+      const wrap = el('div', {class:'detail'}, [
+        el('div', {class:'inner'}, [
+          el('div', {class:'row'}, [
+            el('img', {class:'thumb', src:'images/' + a.image, alt:a.title}),
+            el('div', {}, [
+              el('h1', {class:'title'}, [a.title]),
+              el('div', {class:'meta'}, [
+                el('span', {class:'figlabel'}, [a.figure]),
+                '  ·  Card ' + a.id
+              ])
+            ])
+          ]),
+          el('div', {class:'section'}, [el('strong', {}, ['represents']), document.createElement('br'), a.represents]),
+          el('div', {class:'section'}, [el('strong', {}, ['expression']), document.createElement('br'), a.expression]),
+          el('div', {class:'section'}, [el('strong', {}, ['lyric sparks']), document.createElement('br'), (a.lyric_sparks || []).join(' ') ]),
+          el('a', {class:'back', href:'#'}, ['\u2190 back to gallery'])
+        ])
+      ]);
+      root.appendChild(wrap);
+    }
+
+    // Lightbox logic
+    const lightbox = document.getElementById('lightbox');
+    const lightImg = document.getElementById('lightbox-img');
+    const closeBtn = document.getElementById('close-btn');
+    const readBtn = document.getElementById('read-btn');
+    let currentId = null;
+
+    function openLightbox(id) {
+      const a = DATA.find(x => x.id === id);
+      if (!a) return;
+      currentId = id;
+      lightImg.src = 'images/' + a.image;
+      lightbox.style.display = 'flex';
+      lightbox.setAttribute('aria-hidden', 'false');
+    }
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+      lightbox.setAttribute('aria-hidden', 'true');
+      currentId = null;
+    }
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    readBtn.addEventListener('click', () => { if (currentId) { location.hash = currentId; closeLightbox(); } });
+
+    function init() {
+      const root = document.getElementById('app');
+      const render = () => {
+        const id = location.hash.replace('#','');
+        if (!id) renderGrid(root);
+        else renderDetail(root, id);
+      };
+      window.addEventListener('hashchange', render);
+      render();
+    }
+    init();
+  </script>
+</body>
+</html>
